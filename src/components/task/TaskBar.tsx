@@ -10,7 +10,7 @@ import { ResizeHandle } from './ResizeHandle'
 const positionStyles: Record<TaskSegment['position'], string> = {
   single: 'rounded-xl',
   start: 'rounded-l-xl rounded-r-none border-r-0 pr-2',
-  middle: 'rounded-none border-l-0 border-r-0 px-1',
+  middle: 'rounded-md border-l-0 border-r-0 px-1',
   end: 'rounded-r-xl rounded-l-none border-l-0 pl-2',
 }
 
@@ -99,7 +99,7 @@ export function TaskBar({ segment, instanceId, onEdit, onDelete }: TaskBarProps)
       onMouseEnter={openTooltip}
       onMouseLeave={closeTooltip}
       style={style}
-      className={`relative flex items-center gap-2 rounded-xl border bg-gradient-to-r px-2 py-1 text-xs font-semibold shadow-sm transition-all ${theme.gradient} ${theme.border} ${
+      className={`relative flex justify-around gap-0 rounded-xl border bg-gradient-to-r  py-1 text-xs font-semibold shadow-sm transition-all ${theme.gradient} ${theme.border} ${
         positionStyles[position]
       } ${isDragging ? 'scale-[1.02] opacity-70 shadow-lg' : 'hover:shadow-md'}`}
     >
