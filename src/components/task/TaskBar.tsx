@@ -80,6 +80,7 @@ export function TaskBar({ segment, instanceId, onEdit, onDelete }: TaskBarProps)
 
   const showLeftHandle = position === 'single' || position === 'start'
   const showRightHandle = position === 'single' || position === 'end'
+  const showText = position === 'start' || position === 'single'
   const theme = CATEGORY_THEME[task.category]
 
   return (
@@ -138,7 +139,9 @@ export function TaskBar({ segment, instanceId, onEdit, onDelete }: TaskBarProps)
         </PortalTooltip>
       )}
       {showLeftHandle && <ResizeHandle taskId={task.id} side="left" instanceId={instanceId} />}
-      <span className="truncate">{task.name}</span>
+<span className={ `truncate ${showText ? '' : 'opacity-0 pointer-events-none'}` }>
+  { task.name }
+  </span>
       {showRightHandle && <ResizeHandle taskId={task.id} side="right" instanceId={instanceId} />}
     </div>
   )
