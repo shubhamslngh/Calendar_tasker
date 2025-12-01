@@ -1,43 +1,12 @@
 import { useTaskContext } from '../../context/TaskContext'
-import type { TaskCategory } from '../../types'
+import { CATEGORY_LIST, CATEGORY_THEME } from '../../constants/categories'
 
-const categoryOptions: TaskCategory[] = ['TODO', 'IN_PROGRESS', 'REVIEW', 'COMPLETED']
 const weekOptions = [1, 2, 3] as const
-
-const categoryStyles: Record<
-  TaskCategory,
-  { dot: string; active: string; inactive: string; label: string }
-> = {
-  TODO: {
-    dot: 'bg-sky-400',
-    active: 'bg-sky-600 text-white shadow',
-    inactive: 'border border-slate-200 text-slate-600 hover:border-slate-400',
-    label: 'To Do',
-  },
-  IN_PROGRESS: {
-    dot: 'bg-orange-400',
-    active: 'bg-orange-500 text-white shadow',
-    inactive: 'border border-slate-200 text-slate-600 hover:border-slate-400',
-    label: 'In Progress',
-  },
-  REVIEW: {
-    dot: 'bg-amber-400',
-    active: 'bg-amber-500 text-white shadow',
-    inactive: 'border border-slate-200 text-slate-600 hover:border-slate-400',
-    label: 'Review',
-  },
-  COMPLETED: {
-    dot: 'bg-emerald-400',
-    active: 'bg-emerald-500 text-white shadow',
-    inactive: 'border border-slate-200 text-slate-600 hover:border-slate-400',
-    label: 'Completed',
-  },
-}
 
 export function FilterPanel() {
   const { filters, setFilters } = useTaskContext()
 
-  const toggleCategory = (category: TaskCategory) => {
+  const toggleCategory = (category: (typeof CATEGORY_LIST)[number]) => {
     const categories = filters.categories.includes(category)
       ? filters.categories.filter((item) => item !== category)
       : [...filters.categories, category]
@@ -54,12 +23,8 @@ export function FilterPanel() {
 
   const hasFilters = filters.categories.length > 0 || filters.weeksRange !== null || filters.search.trim() !== ''
 
-  return (
-    <div className="flex h-full flex-col gap-4">
-      <div className="rounded-2xl border border-slate-100 bg-gradient-to-br from-slate-50 to-white p-4 shadow-sm">
-        <h2 className="text-lg font-bold text-slate-800">Filters</h2>
-        <p className="text-sm text-slate-500">Refine what shows up on the calendar.</p>
-      </div>
+  const content = (
+    <>
       <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
         <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Search</h3>
         <input
@@ -74,7 +39,7 @@ export function FilterPanel() {
       <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
         <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Categories</h3>
         <div className="mt-3 flex flex-wrap gap-2">
-          {categoryOptions.map((category) => {
+          {CATEGORY_LIST.map((category) => {
             const active = filters.categories.includes(category)
             return (
               <button
@@ -82,11 +47,11 @@ export function FilterPanel() {
                 type="button"
                 onClick={() => toggleCategory(category)}
                 className={`flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide transition ${
-                  active ? categoryStyles[category].active : categoryStyles[category].inactive
+                  active ? CATEGORY_THEME[category].active : CATEGORY_THEME[category].inactive
                 }`}
               >
-                <span className={`h-2.5 w-2.5 rounded-full ${categoryStyles[category].dot}`} />
-                {categoryStyles[category].label}
+                <span className={`h-2.5 w-2.5 rounded-full ${CATEGORY_THEME[category].dot}`} />
+                {CATEGORY_THEME[category].label}
               </button>
             )
           })}
@@ -121,6 +86,16 @@ export function FilterPanel() {
       >
         Reset filters
       </button>
+    </>
+  )
+
+  return (
+    <div className="flex h-full flex-col gap-4">
+      <div className="rounded-2xl border border-slate-100 bg-gradient-to-br from-slate-50 to-white p-4 shadow-sm">
+        <h2 className="text-lg font-bold text-slate-800">Filters</h2>
+        <p className="text-sm text-slate-500">Refine what shows up on the calendar.</p>
+      </div>
+      <div className="flex flex-1 flex-col gap-4">{content}</div>
     </div>
   )
 }
